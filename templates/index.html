@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AutoValue AI | Smart Car Valuation</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+<nav class="navbar">
+
+    <div class="logo">
+        🚗 AutoValue <span>AI</span>
+    </div>
+
+    <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="/bulk-prediction">Bulk Prediction</a>
+    <a href="#prediction">Predict Price</a>
+    <a href="#about">About</a>
+</div>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="tagline">AI-POWERED CAR VALUATION</span>
+
+        <h1>
+            Discover Your Car's
+            <span>True Market Value.</span>
+        </h1>
+
+        <p>
+            Make smarter decisions when buying or selling a used car.
+            Get intelligent price estimates powered by Machine Learning.
+        </p>
+
+        <a href="#prediction" class="primary-btn">
+            Calculate Car Price →
+        </a>
+
+        <div class="hero-stats">
+
+            <div>
+                <h3>3</h3>
+                <p>ML Algorithms</p>
+            </div>
+
+            <div>
+                <h3>90.75%</h3>
+                <p>Model R² Score</p>
+            </div>
+
+            <div>
+                <h3>AI</h3>
+                <p>Smart Prediction</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PREDICTION SECTION -->
+<section class="prediction-section" id="prediction">
+
+    <div class="section-heading">
+
+        <span class="section-tag">SMART VALUATION</span>
+
+        <h2>Used Car Price Prediction</h2>
+
+        <p>
+            Enter your vehicle specifications to estimate its selling price.
+        </p>
+
+    </div>
+
+
+    <div class="prediction-card">
+
+        <form action="/predict" method="POST">
+
+            <h3>Vehicle Information</h3>
+
+            <p class="form-description">
+                Provide accurate details for a better price estimate.
+            </p>
+
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Manufacturing Year</label>
+                    <input type="number" name="year"
+                    placeholder="Example: 2018"
+                    min="1990" max="2026" required>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Kilometers Driven</label>
+                    <input type="number" name="km_driven"
+                    placeholder="Example: 50000"
+                    min="0" required>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Fuel Type</label>
+                    <select name="fuel" required>
+                        <option value="">Select Fuel</option>
+                        <option>Petrol</option>
+                        <option>Diesel</option>
+                        <option>CNG</option>
+                        <option>LPG</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Seller Type</label>
+                    <select name="seller_type" required>
+                        <option value="">Select Seller Type</option>
+                        <option>Individual</option>
+                        <option>Dealer</option>
+                        <option>Trustmark Dealer</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Transmission</label>
+                    <select name="transmission" required>
+                        <option value="">Select Transmission</option>
+                        <option>Manual</option>
+                        <option>Automatic</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Ownership</label>
+                    <select name="owner" required>
+                        <option value="">Select Ownership</option>
+                        <option>First Owner</option>
+                        <option>Second Owner</option>
+                        <option>Third Owner</option>
+                        <option>Fourth & Above Owner</option>
+                        <option>Test Drive Car</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Mileage (km/l)</label>
+                    <input type="number" step="0.01"
+                    name="mileage"
+                    placeholder="Example: 20.4" required>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Engine Capacity (CC)</label>
+                    <input type="number" name="engine"
+                    placeholder="Example: 1248" required>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Maximum Power (BHP)</label>
+                    <input type="number" step="0.01"
+                    name="max_power"
+                    placeholder="Example: 74" required>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Torque (Nm)</label>
+                    <input type="number" step="0.01"
+                    name="torque"
+                    placeholder="Example: 190" required>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Number of Seats</label>
+                    <input type="number" name="seats"
+                    placeholder="Example: 5"
+                    min="2" max="14" required>
+                </div>
+
+            </div>
+
+
+            <button type="submit" class="predict-btn">
+                ✨ Predict Selling Price
+            </button>
+
+        </form>
+
+
+        <!-- PREDICTION RESULT -->
+
+        {% if prediction is not none %}
+
+        <div class="result-card">
+
+            <div class="result-icon">₹</div>
+
+            <p class="result-label">YOUR ESTIMATED SELLING PRICE</p>
+
+            <h2>₹ {{ "{:,.0f}".format(prediction) }}</h2>
+
+            <p class="result-description">
+                Your estimated vehicle valuation is ready.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- ERROR MESSAGE -->
+
+        {% if error %}
+
+        <div class="error-card">
+            ⚠️ {{ error }}
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+
+    <span class="section-tag">ABOUT OUR PROJECT</span>
+
+    <h2>Intelligent Technology. Smarter Valuation.</h2>
+
+    <p class="about-description">
+
+        AutoValue AI is a machine learning-based used car price
+        prediction system designed to estimate vehicle selling prices
+        using important vehicle specifications and historical data.
+
+    </p>
+
+
+    <div class="about-cards">
+
+        <div class="about-card">
+            <div class="card-icon">📊</div>
+            <h3>Ridge Regression</h3>
+            <p>Linear regression with regularization.</p>
+        </div>
+
+
+        <div class="about-card">
+            <div class="card-icon">📈</div>
+            <h3>Lasso Regression</h3>
+            <p>Regression with feature selection.</p>
+        </div>
+
+
+        <div class="about-card">
+            <div class="card-icon">🌳</div>
+            <h3>Random Forest</h3>
+            <p>Ensemble learning for price estimation.</p>
+        </div>
+
+    </div>
+
+
+    <div class="model-highlight">
+
+        <p>BEST PERFORMING MODEL</p>
+
+        <h2>Random Forest Regressor</h2>
+
+        <div class="accuracy">
+            Test R² Score: <span>90.75%</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <h3>🚗 AutoValue AI</h3>
+
+    <p>
+        Smart Used Car Price Prediction Using Machine Learning
+    </p>
+
+    <p class="copyright">
+        © 2026 AutoValue AI. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+</body>
+</html>

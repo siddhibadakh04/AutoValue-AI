@@ -1,0 +1,6 @@
+year,km_driven,fuel,seller_type,transmission,owner,mileage,engine,max_power,torque,seats
+2018,45000,Petrol,Individual,Manual,First Owner,18.9,1197,82.0,113.0,5
+2016,72000,Diesel,Dealer,Manual,Second Owner,23.0,1248,74.0,190.0,5
+2021,18000,Petrol,Trustmark Dealer,Automatic,First Owner,17.0,1497,121.0,145.0,5
+2015,95000,Diesel,Individual,Manual,Third Owner,19.3,1498,99.0,215.0,5
+2020,30000,CNG,Dealer,Manual,First Owner,26.2,998,58.3,78.0,5

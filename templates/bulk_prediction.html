@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulk Prediction | AutoValue AI</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">🚗 AutoValue <span>AI</span></div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/bulk-prediction">Bulk Prediction</a>
+    </div>
+</nav>
+
+<section class="prediction-section">
+
+    <div class="section-heading">
+        <span class="section-tag">BULK CAR VALUATION</span>
+        <h2>Multiple Car Price Prediction</h2>
+        <p>Upload a CSV file to predict prices for multiple cars.</p>
+    </div>
+
+    <div class="prediction-card">
+
+        <form action="/bulk-prediction"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <h3>Upload CSV Dataset</h3>
+
+            <div class="form-group">
+                <label>Select CSV File</label>
+                <input type="file" name="file"
+                       accept=".csv" required>
+            </div>
+
+            <button type="submit" class="predict-btn">
+                Upload and Predict Prices
+            </button>
+
+        </form>
+
+        {% if error %}
+        <div class="error-card">
+            ⚠️ {{ error }}
+        </div>
+        {% endif %}
+
+        {% if success %}
+        <div class="result-card">
+            <h2>Predictions Completed!</h2>
+            <p>{{ success }}</p>
+
+            <a href="/download-results" class="primary-btn">
+                Download Prediction Results
+            </a>
+        </div>
+        {% endif %}
+
+    </div>
+
+</section>
+
+<footer>
+    <h3>🚗 AutoValue AI</h3>
+    <p>Smart Used Car Price Prediction Using Machine Learning</p>
+    <p class="copyright">© 2026 AutoValue AI. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
